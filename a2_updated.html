@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#123b72">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نظام الحضور">
+<meta name="mobile-web-app-capable" content="yes">
+<title>نظام الحضور | إدارة القسم</title>
+<style>
+:root{--navy:#123b72;--blue:#1769d2;--blue2:#eaf2ff;--ink:#172b4d;--muted:#718096;--line:#e5eaf1;--bg:#f3f6fb;--white:#fff;--green:#138a55;--greenbg:#e8f7ef;--red:#c93636;--redbg:#fff0ef;--amber:#a6630b;--amberbg:#fff5df;--shadow:0 5px 18px rgba(23,43,77,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ab9ff;outline-offset:2px}
+.app-header{background:linear-gradient(115deg,#102f5b,#174d8f);color:white;padding:14px max(14px,calc((100vw - 1180px)/2));box-shadow:0 3px 12px #102f5b22;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:40px;height:40px;border-radius:13px;background:#ffffff20;border:1px solid #ffffff30;display:grid;place-items:center;font-size:22px}.brand h1{margin:0;font-size:18px}.brand small{display:block;color:#d3e2f8;font-size:11px;margin-top:3px}
+.nav{max-width:1180px;margin:12px auto 0;display:flex;gap:7px}.nav button{flex:1;border:1px solid #ffffff28;background:#ffffff12;color:#e6efff;border-radius:10px;min-height:40px;font-weight:700}.nav button.active{background:white;color:var(--navy);border-color:white}
+.container{max-width:1180px;margin:auto;padding:18px 18px 50px}.view{display:none}.view.active{display:block}.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.page-head h2{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.btn{border:0;border-radius:10px;padding:10px 14px;min-height:40px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--blue);color:#fff}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.danger{background:var(--redbg);color:var(--red)}.success{background:var(--greenbg);color:var(--green)}.smallbtn{min-height:34px;padding:7px 10px;font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px;background:#e7edf6;border-radius:13px;margin-bottom:14px}.tab{min-height:43px;border:0;border-radius:9px;background:transparent;color:#52647e;font-weight:700}.tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 7px #18365c12}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}.toolbar h3{font-size:16px;margin:0}.filters{display:grid;grid-template-columns:minmax(130px,190px) auto;gap:9px;margin-bottom:14px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:5px}.field input,.field select,.control{width:100%;height:42px;border:1px solid var(--line);background:white;border-radius:10px;padding:0 11px;color:var(--ink)}
+.cards{display:grid;gap:12px}.record{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:var(--shadow)}.record-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #eef1f5}.date-wrap{display:flex;align-items:center;gap:9px;min-width:0}.date-wrap input{border:1px solid var(--line);border-radius:8px;height:38px;padding:0 8px;max-width:155px}.dayname{font-weight:800;color:var(--navy)}.record-actions{display:flex;gap:5px}.iconbtn{width:35px;height:35px;border:1px solid var(--line);background:white;border-radius:9px;color:#66758b}.record-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.record-grid>div+div{border-right:1px solid var(--line);padding-right:12px}.group-title{font-size:12px;font-weight:800;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}.group-title em{font-style:normal;color:var(--muted);font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:35px}.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 8px 6px 5px;border-radius:8px;font-size:12px;max-width:100%;line-height:1.4}.chip span{overflow-wrap:anywhere}.chip button{border:0;background:transparent;border-radius:50%;width:20px;height:20px;color:inherit;font-size:16px;line-height:16px}.present{background:var(--blue2);color:#1559b4}.absent{background:var(--redbg);color:var(--red)}.addline{display:flex;gap:6px;margin-top:8px}.addline button{flex:1;min-height:35px;border-radius:9px;border:1px dashed #aebbd0;background:#fbfcfe;color:#4e6686;font-size:12px;font-weight:700}.addline button:first-child{color:var(--blue);border-color:#9cbdf0}.empty{padding:32px 15px;text-align:center;background:white;border:1px dashed #cbd5e1;border-radius:14px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.metric{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:var(--shadow)}.metric strong{display:block;font-size:26px;color:var(--blue);line-height:1.2}.metric span{font-size:11px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}.panel h3{margin:0 0 12px;font-size:15px}.stats-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stats-sort{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats-sort>div{display:flex;gap:7px;flex-wrap:wrap}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:#f7f9fc;color:#596b82;font-size:11px}td{font-size:12px}tbody tr:last-child td{border-bottom:0}.person-link{color:var(--blue);font-weight:800;border:0;background:none;padding:0;text-align:right}.bar-row{display:grid;grid-template-columns:minmax(100px,180px) 1fr 35px;align-items:center;gap:9px;margin:10px 0;font-size:12px}.bar-track{height:10px;border-radius:99px;background:#edf1f6;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#1b69cf,#68a5f4);border-radius:99px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10233e77;z-index:80;align-items:flex-end;justify-content:center;padding:0}.modal-backdrop.open{display:flex}.modal{width:min(650px,100%);max-height:90dvh;background:white;border-radius:19px 19px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 45px #10233e22;padding-bottom:env(safe-area-inset-bottom)}.modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);min-height:60px}.modal-header h3{font-size:16px;margin:0}.modal-header-actions{display:flex;align-items:center;gap:7px}.modal-body{padding:14px 15px;overflow:auto}.modal-footer{padding:10px 15px;border-top:1px solid var(--line);display:flex;gap:8px}.modal-footer .btn{flex:1}.close{border:0;border-radius:9px;background:#f0f3f7;width:36px;height:36px;font-size:20px;color:#52647e}.person-search{width:100%;height:43px;border:1px solid var(--line);border-radius:10px;padding:0 11px;margin-bottom:10px}.selection-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:var(--muted);font-size:12px}.selection-tools button{border:0;background:var(--blue2);color:var(--blue);padding:7px 9px;border-radius:8px;font-size:11px;font-weight:700}.person-grid{display:grid;gap:6px}.person-option{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;min-height:44px}.person-option.selected{border-color:#85afea;background:#f1f7ff}.person-option input{width:18px;height:18px;accent-color:var(--blue)}.settings-tabs{display:flex;gap:6px;margin-bottom:13px}.settings-tabs button{flex:1;border:1px solid var(--line);border-radius:9px;background:white;min-height:39px}.settings-tabs button.active{background:var(--blue2);border-color:#a9c9f5;color:var(--blue);font-weight:800}.manage-add{display:flex;gap:7px;margin-bottom:12px}.manage-add input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;padding:0 10px}.manage-list{display:grid;gap:7px}.manage-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px}.manage-row .name{flex:1;line-height:1.5}.manage-row .muted-tag{font-size:10px;color:var(--muted);background:#f2f4f7;border-radius:6px;padding:4px 6px}.manage-row button{border:1px solid var(--line);background:white;border-radius:8px;min-height:32px;padding:0 9px;font-size:12px}.manage-row button.archive{color:var(--amber)}.manage-row button.restore{color:var(--green)}.manage-row button.delete-person{color:var(--red);border-color:#f0caca}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;text-align:right}.tool-card strong{display:block;margin-bottom:5px}.tool-card small{color:var(--muted);line-height:1.5}.notice{background:#fff8e8;border:1px solid #f3dfb4;border-radius:11px;padding:11px;color:#80540c;font-size:12px;line-height:1.7;margin-top:12px}.history-list{display:grid;gap:7px}.history-item{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:12px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}.pill.good{background:var(--greenbg);color:var(--green)}.pill.bad{background:var(--redbg);color:var(--red)}
+#fileImport{display:none}.app-footer{position:fixed;z-index:40;bottom:env(safe-area-inset-bottom,8px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);text-align:center;color:var(--muted);font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;padding:4px 9px;background:var(--bg);border-radius:9px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172b4d;color:white;padding:11px 16px;border-radius:10px;z-index:150;transition:.2s;box-shadow:var(--shadow);max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.app-header{padding:10px 12px}.brand h1{font-size:16px}.brand-mark{width:36px;height:36px}.nav{margin-top:10px;gap:5px}.nav button{font-size:11px;min-height:39px;padding:0 4px}.container{padding:13px 11px 35px}.page-head h2{font-size:18px}.page-head .btn{padding:9px 10px;font-size:12px}.tabs{grid-template-columns:repeat(2,1fr);gap:6px}.tab{font-size:12px;min-height:42px}.filters{grid-template-columns:1fr auto}.filters .btn{grid-column:auto}.record{padding:11px;border-radius:13px}.record-grid{gap:9px}.date-wrap input{max-width:145px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:7px}.metric{padding:11px}.metric strong{font-size:23px}.stats-controls{grid-template-columns:1fr 1fr}.tools-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:95px 1fr 25px}.modal{max-height:92dvh}.manage-row{gap:5px}.manage-row button{padding:0 7px}}
+@media(max-width:370px){.nav button{font-size:10px}.record-grid{grid-template-columns:1fr 1fr}.record-grid>div+div{padding-right:8px}.page-head{align-items:flex-start}.date-wrap{align-items:flex-start;flex-direction:column;gap:4px}.record-top{align-items:flex-start}}
+@media print{body{background:white}.app-header,.nav,.no-print,.record-actions,.addline,.iconbtn{display:none!important}.container{max-width:none;padding:0}.view{display:none!important}.view.active{display:block!important}.record{break-inside:avoid;box-shadow:none;margin-bottom:8px}.record-grid{grid-template-columns:1fr 1fr}.chip{border:1px solid #ddd}.panel,.metric{box-shadow:none;break-inside:avoid}}
+
+body[data-theme="dark"]{--bg:#0d1727;--white:#152338;--ink:#e7edf7;--muted:#a6b4c8;--line:#2a3b53;--blue2:#18365b;--greenbg:#153a2d;--redbg:#421f25;--amberbg:#43351b;background:var(--bg);color:var(--ink)}
+body[data-theme="dark"] .app-header{background:linear-gradient(115deg,#09182b,#122d4d)}
+body[data-theme="dark"] .record,body[data-theme="dark"] .panel,body[data-theme="dark"] .metric,body[data-theme="dark"] .modal,body[data-theme="dark"] .tool-card,body[data-theme="dark"] .person-option,body[data-theme="dark"] .manage-row,body[data-theme="dark"] .history-item{background:#152338;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .field input,body[data-theme="dark"] .field select,body[data-theme="dark"] .control,body[data-theme="dark"] .date-wrap input,body[data-theme="dark"] .manage-add input,body[data-theme="dark"] .person-search{background:#0f1d30;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .tabs{background:#1b2b42}body[data-theme="dark"] .tab{color:#b8c5d8}body[data-theme="dark"] .tab.active{background:#263b58;color:#8dbdff}
+body[data-theme="dark"] .secondary,body[data-theme="dark"] .iconbtn,body[data-theme="dark"] .manage-row button,body[data-theme="dark"] .close{background:#1c304b;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .record-top,body[data-theme="dark"] th,body[data-theme="dark"] td{border-color:var(--line)}body[data-theme="dark"] th{background:#1b2d45;color:#b9c7da}
+body[data-theme="dark"] .addline button{background:#182a42;border-color:#3b5271;color:#b7c9e2}body[data-theme="dark"] .empty{background:#152338;border-color:#3b5271;color:var(--muted)}
+body[data-theme="dark"] .notice{background:#352d1b;border-color:#62502a;color:#f2d99c}
+
+</style>
+</head>
+<body>
+<header class="app-header">
+ <div class="brand"><div class="brand-mark">✓</div><div><h1>نظام حضور الأشخاص</h1><small>إدارة ومتابعة حضور القسم، بواسطة د. حمدي</small></div></div>
+ <nav class="nav no-print">
+  <button class="active" data-view="attendanceView">تسجيل الحضور</button>
+  <button data-view="statsView">📊 الإحصائيات</button>
+  <button data-view="peopleView">👥 الأشخاص</button>
+  <button data-view="dataView">💾 البيانات والتقارير</button>
+ </nav>
+</header>
+<main class="container">
+<section class="view active" id="attendanceView">
+ <div class="page-head"><div><h2>سجل الحضور</h2><div class="sub">سجّل الحضور والغياب حسب نوع العمل</div></div><button class="btn primary" id="addRowBtn">＋ إضافة سجل</button></div>
+ <div class="tabs" id="tabs"><button class="tab active" data-tab="clinic">عيادة</button><button class="tab" data-tab="day">نوباتجية نهار</button><button class="tab" data-tab="night">نوباتجية سهر</button><button class="tab" data-tab="seminar">سيمنار الأربعاء</button></div>
+ <div class="filters no-print">
+  <div class="field"><label>عرض الشهر</label><input type="month" id="monthFilter"></div>
+  <button class="btn secondary" id="clearFilters">عرض كل السجلات</button>
+ </div>
+ <div class="toolbar"><h3 id="sectionTitle">عيادة</h3><span class="sub" id="recordCount"></span></div>
+ <div class="cards" id="attendanceCards"></div>
+</section>
+<section class="view" id="statsView">
+ <div class="page-head"><div><h2>الإحصائيات والتقارير</h2><div class="sub">تحليل الحضور والغياب خلال فترة محددة</div></div><button class="btn secondary no-print" id="printStats">🖨 طباعة</button></div>
+ <div class="panel">
+  <div class="stats-controls">
+   <div class="field"><label>من تاريخ</label><input type="date" id="statsFrom"></div>
+   <div class="field"><label>إلى تاريخ</label><input type="date" id="statsTo"></div>
+   <div class="field"><label>نوع الشخص</label><select id="statsType"><option value="all">الكل</option><option value="specialists">الأخصائيون</option><option value="interns">المقيمون</option></select></div>
+   <div class="field"><label>شخص معين</label><select id="statsPerson"><option value="all">كل الأشخاص</option></select></div>
+   <div class="field"><label>نوع العمل</label><select id="statsDuty"><option value="all">كل الأنواع</option><option value="clinic">عيادة</option><option value="day">نوباتجية نهار</option><option value="night">نوباتجية سهر</option><option value="seminar">سيمنار الأربعاء</option></select></div>
+  </div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px" class="no-print"><button class="btn secondary smallbtn" id="statsWeek">آخر 7 أيام</button><button class="btn secondary smallbtn" id="statsMonth">هذا الشهر</button><button class="btn secondary smallbtn" id="statsAll">كل الفترة</button><button class="btn primary smallbtn" id="exportStatsCsv">تصدير النتائج CSV</button></div>
+ </div>
+ <div class="panel">
+  <div class="stats-sort no-print"><strong>ترتيب النتائج</strong><div><button class="btn primary smallbtn" id="sortMost">الأكثر حضورًا</button><button class="btn secondary smallbtn" id="sortLeast">الأقل حضورًا</button><button class="btn secondary smallbtn" id="sortAbsent">الأكثر غيابًا</button></div></div>
+ </div>
+ <div class="panel"><h3>تفصيل الحضور حسب نوع العمل</h3><div class="table-scroll"><table><thead><tr><th>الاسم</th><th>الصفة</th><th>عيادة</th><th>نهار</th><th>سهر</th><th>سيمنار</th><th>الإجمالي</th><th>الغياب</th></tr></thead><tbody id="statsBody"></tbody></table></div></div>
+</section>
+<section class="view" id="peopleView">
+ <div class="page-head"><div><h2>إدارة الأشخاص</h2><div class="sub">تعديل الأسماء أو إيقافها مؤقتًا مع الاحتفاظ بتاريخها</div></div></div>
+ <div class="settings-tabs"><button class="active" data-people-type="specialists">الأخصائيون</button><button data-people-type="interns">المقيمون</button></div>
+ <div class="panel">
+  <div class="manage-add"><input id="newPersonName" placeholder="اكتب الاسم لإضافته"><button class="btn primary" id="addPersonBtn">إضافة</button></div>
+  <div class="field" style="margin-bottom:10px"><label>بحث في الأسماء</label><input id="peopleSearch" placeholder="ابحث بالاسم..."></div>
+  <div class="manage-list" id="manageList"></div>
+ </div>
+</section>
+<section class="view" id="dataView">
+ <div class="page-head"><div><h2>البيانات والتقارير</h2><div class="sub">حافظ على نسخة احتياطية وصدّر تقارير القسم</div></div></div>
+ <div class="panel"><h3>النسخ الاحتياطي ونقل البيانات</h3><div class="tools-grid">
+  <button class="tool-card" id="backupBtn"><strong>⬇ تنزيل نسخة احتياطية</strong><small>يحفظ كل الأسماء والسجلات والحضور والغياب في ملف JSON.</small></button>
+  <button class="tool-card" id="restoreBtn"><strong>⬆ استعادة نسخة احتياطية</strong><small>استيراد ملف سابق لنقل البيانات إلى جهاز آخر.</small></button>
+  <button class="tool-card" id="exportCsvBtn"><strong>📄 تصدير سجل Excel / CSV</strong><small>ملف يمكن فتحه باستخدام Excel مع تفاصيل كل سجل.</small></button>
+  <button class="tool-card" id="printBtn"><strong>🖨 طباعة سجل الحضور</strong><small>طباعة السجلات المعروضة أو حفظها بصيغة PDF.</small></button>
+ </div><input type="file" id="fileImport" accept=".json,application/json"></div>
+ <div class="panel"><h3> </h3><p id="storageStatus" class="sub"> .</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary smallbtn" id="themeBtn">🌙 الوضع الليلي</button><button class="btn primary smallbtn" id="installAppBtn">＋ تثبيت التطبيق</button></div><p class="sub" id="installHelp">يتاح التثبيت عند فتح التطبيق من رابط آمن (HTTPS) في متصفح يدعم تطبيقات الويب.</p></div>
+</section>
+</main>
+
+<div class="modal-backdrop" id="peopleModal">
+ <div class="modal">
+  <div class="modal-header"><h3 id="peopleModalTitle">اختيار الأشخاص</h3><div class="modal-header-actions"><button class="btn primary smallbtn" id="savePeopleBtn">حفظ الاختيار</button><button class="close" data-close="peopleModal">×</button></div></div>
+  <div class="modal-body"><input class="person-search" id="personSearch" placeholder="ابحث بالاسم..."><div class="selection-tools"><span id="selectionCount">تم اختيار 0</span><button id="selectVisible">تحديد النتائج الظاهرة</button></div><div class="person-grid" id="personGrid"></div></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="historyModal"><div class="modal"><div class="modal-header"><h3 id="historyTitle">سجل الشخص</h3><button class="close" data-close="historyModal">×</button></div><div class="modal-body"><div class="history-list" id="historyList"></div></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="app-footer">وفقنا الله وإياكم</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const tabNames={clinic:"عيادة",day:"نوباتجية نهار",night:"نوباتجية سهر",seminar:"سيمنار الأربعاء"};
+const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbwY2HaNB5nI5s52uU0gOieEwVklqH4EA6mhCjExxKsWK9akxX8E4gmfnTL-S3vTLnrWTA/exec";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const emptyRows=()=>({clinic:[],day:[],night:[],seminar:[]});
+function initialCloudState(){return {version:2,people:[],rows:emptyRows(),activeTab:"clinic",updatedAt:new Date().toISOString(),googleEndpoint:googleDefaultEndpoint};}
+function normalizeCloudState(old){
+ if(!old||typeof old!="object")return initialCloudState();
+ const normalized={
+  version:2,people:[],rows:emptyRows(),activeTab:Object.prototype.hasOwnProperty.call(tabNames,old.activeTab)?old.activeTab:"clinic",
+  updatedAt:typeof old.updatedAt==="string"?old.updatedAt:new Date().toISOString(),
+  googleEndpoint:googleDefaultEndpoint,theme:old.theme=== "dark"?"dark":"light"
+ };
+ const idMap=new Map(),nameMap=new Map();
+ if(Array.isArray(old.people)){
+  for(const raw of old.people){
+   const name=String(raw?.name||"").trim(),type=raw?.type=== "interns"?"interns":"specialists";
+   if(!name)continue;
+   const key=type+"|"+name;
+   let person=normalized.people.find(p=>p.id===raw?.id);
+   if(person){idMap.set(String(raw.id),person.id)}
+   else if(nameMap.has(key)){person=nameMap.get(key);idMap.set(String(raw?.id||""),person.id)}
+   else{person={id:String(raw?.id||uid()),name,type,active:raw?.active!==false};nameMap.set(key,person);normalized.people.push(person)}
+   if(raw?.active===true)person.active=true;
+  }
+ }
+ for(const key of Object.keys(tabNames)){
+  if(!Array.isArray(old.rows?.[key]))continue;
+  const seenIds=new Set(),seenRows=new Set();
+  for(const raw of old.rows[key]){
+   const id=String(raw?.id||uid());
+   if(seenIds.has(id))continue;
+   seenIds.add(id);
+   const uniqueIds=ids=>[...new Set((Array.isArray(ids)?ids:[]).map(id=>String(idMap.get(String(id))||id)).filter(id=>id))];
+   const row={
+    id,date:String(raw?.date||today()),
+    specialists:uniqueIds(raw?.specialists),interns:uniqueIds(raw?.interns),
+    absSpecialists:uniqueIds(raw?.absSpecialists),absInterns:uniqueIds(raw?.absInterns)
+   };
+   const signature=JSON.stringify([row.date,[...row.specialists].sort(),[...row.interns].sort(),[...row.absSpecialists].sort(),[...row.absInterns].sort()]);
+   if(seenRows.has(signature))continue;
+   seenRows.add(signature);
+   normalized.rows[key].push(row);
+  }
+ }
+ return normalized;
+}
+let state=initialCloudState();
+let activeView="attendanceView",peopleType="specialists",peopleContext=null;
+let googleSyncTimer=null,cloudReady=false,cloudDirty=false,googleSaveInProgress=false,googleSavePending=false;
+function setGoogleStatus(message,kind=""){const el=document.querySelector("#googleSyncStatus");if(el){el.textContent=message;if(kind)el.dataset.kind=kind}}
+async function syncToGoogle(manual=false){
+ if(googleSaveInProgress){googleSavePending=true;return false}
+ googleSaveInProgress=true;
+ const endpoint=(state.googleEndpoint||googleDefaultEndpoint).trim();
+ if(!endpoint){googleSaveInProgress=false;setGoogleStatus("لم يتم ربط المزامنة بعد — أضف رابط سكربت Google أولًا.");return false}
+ try{
+  setGoogleStatus("جارٍ حفظ قاعدة البيانات كاملة في Google Sheets...");
+  const snapshot=normalizeCloudState(JSON.parse(JSON.stringify(state)));
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save",database:snapshot}),keepalive:true});
+  const result=await response.json();
+  if(!result.ok)throw new Error(result.error||"فشل الحفظ");
+  cloudDirty=false;
+  setGoogleStatus("تم الحفظ والمزامنة في Google Sheets: "+new Date().toLocaleString("ar-EG"));
+  if(manual)toast("تم حفظ كل البيانات في Google Sheets");
+  return true;
+ }catch(error){cloudDirty=true;setGoogleStatus("تعذر الحفظ في Google: "+error.message);if(manual)toast("تعذر الحفظ في Google");return false}
+ finally{
+  googleSaveInProgress=false;
+  if(googleSavePending){googleSavePending=false;void syncToGoogle(false)}
+ }
+}
+async function syncFromGoogle(manual=false){
+ if(cloudDirty){cloudReady=true;if(manual)setGoogleStatus("يوجد تعديل لم يُحفظ بعد. تم تأجيل الاستدعاء حتى اكتمال الحفظ.");void syncToGoogle(false);return false}
+ const endpoint=(state.googleEndpoint||googleDefaultEndpoint).trim();
+ try{
+  setGoogleStatus("جارٍ استدعاء قاعدة البيانات من Google Sheets...");
+  const response=await fetch(endpoint+(/\?/.test(endpoint)?"&":"?")+"action=get",{cache:"no-store"});
+  const result=await response.json();
+  if(!result.ok)throw new Error(result.error||"تعذر قراءة Google Sheets");
+  if(!result.database){cloudReady=true;setGoogleStatus("لا توجد بيانات سحابية بعد. يتم إنشاء قاعدة البيانات عند أول تغيير.");await syncToGoogle(false);return true}
+  const selectedTab=state.activeTab;
+  const remote=normalizeCloudState(result.database);remote.activeTab=Object.prototype.hasOwnProperty.call(tabNames,selectedTab)?selectedTab:"clinic";
+  state=remote;cloudReady=true;
+  if(state.theme=== "dark")document.body.dataset.theme="dark";else document.body.dataset.theme="light";
+  renderAttendance();renderPeople();refreshStatsPeople();renderStats();
+  setGoogleStatus("تم استدعاء قاعدة البيانات الكاملة من Google Sheets: "+new Date(state.updatedAt||Date.now()).toLocaleString("ar-EG"));
+  if(manual)toast("تم استدعاء البيانات من Google Sheets");return true;
+ }catch(error){cloudReady=true;setGoogleStatus("تعذر الاستدعاء من Google: "+error.message);if(manual)toast("تعذر الاستدعاء من Google");return false}
+}
+function save(){
+ state.updatedAt=new Date().toISOString();cloudDirty=true;
+ const status=document.querySelector("#storageStatus");
+ if(status)status.textContent="تحديث معلق إلى Google Sheets — لا توجد نسخة تخزين محلية.";
+ clearTimeout(googleSyncTimer);
+ if(cloudReady)googleSyncTimer=setTimeout(()=>syncToGoogle(false),250);
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function person(id){return state.people.find(p=>p.id===id)}
+function names(ids){return (ids||[]).map(id=>person(id)?.name||"اسم غير معروف")}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
+function showView(id){activeView=id;$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='statsView')renderStats();if(id==='peopleView')renderPeople();if(id==='dataView'&&$('#storageStatus'))$('#storageStatus').textContent=' '}
+$$(".nav button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function dateLabel(iso){
+ if(!iso)return "";
+ const d=new Date(iso+"T12:00:00");
+ if(Number.isNaN(d.getTime()))return iso;
+ return d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function rowDuplicate(tab,date,id){return state.rows[tab].some(r=>r.date===date&&r.id!==id)}
+function renderAttendance(){
+ $$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.activeTab));
+ $("#sectionTitle").textContent=tabNames[state.activeTab];
+ const month=$("#monthFilter").value;
+ let rows=[...state.rows[state.activeTab]].sort((a,b)=>b.date.localeCompare(a.date));
+ rows=rows.filter(r=>!month||r.date.startsWith(month));
+ $("#recordCount").textContent=`${rows.length} سجل`;
+ const host=$("#attendanceCards");host.innerHTML="";
+ if(!rows.length){host.innerHTML='<div class="empty">لا توجد سجلات مطابقة. اضغط «إضافة سجل» للبدء.</div>';return}
+ for(const row of rows){
+  const card=document.createElement("article");card.className="record";
+  card.innerHTML=`<div class="record-top"><div class="date-wrap"><div><div class="dayname">${esc(dateLabel(row.date))}</div><div class="sub">تاريخ السجل</div></div><input aria-label="تاريخ السجل" type="date" value="${esc(row.date)}"></div><div class="record-actions no-print"><button class="iconbtn print-one" title="طباعة">🖨</button><button class="iconbtn delete-row" title="حذف السجل">🗑</button></div></div><div class="record-grid">
+  <div><div class="group-title">الأخصائيون <em>${row.specialists.length} حاضر · ${row.absSpecialists.length} غائب</em></div><div class="chips" data-kind="specialists"></div><div class="addline no-print"><button data-add="specialists">＋ تسجيل حضور</button><button data-abs="specialists">＋ تسجيل غياب</button></div></div>
+  <div><div class="group-title">المقيمون <em>${row.interns.length} حاضر · ${row.absInterns.length} غائب</em></div><div class="chips" data-kind="interns"></div><div class="addline no-print"><button data-add="interns">＋ تسجيل حضور</button><button data-abs="interns">＋ تسجيل غياب</button></div></div></div>`;
+  card.querySelector('input[type="date"]').onchange=e=>{if(!e.target.value)return;if(rowDuplicate(state.activeTab,e.target.value,row.id)&&!confirm("يوجد سجل آخر في هذا التاريخ لنفس النوع. هل تريد المتابعة؟")){e.target.value=row.date;return}row.date=e.target.value;save();renderAttendance()};
+  card.querySelector(".delete-row").onclick=()=>{if(confirm("هل تريد حذف هذا السجل نهائيًا؟")){state.rows[state.activeTab]=state.rows[state.activeTab].filter(r=>r.id!==row.id);save();renderAttendance()}};
+  card.querySelector(".print-one").onclick=()=>window.print();
+  for(const kind of ["specialists","interns"]){const box=card.querySelector(`[data-kind="${kind}"]`);const absKey="abs"+kind[0].toUpperCase()+kind.slice(1);
+   for(const [id,status] of [...row[kind].map(id=>[id,"present"]),...row[absKey].map(id=>[id,"absent"])]){const p=person(id);if(!p)continue;const chip=document.createElement("span");chip.className="chip "+status;chip.innerHTML=`<span>${esc(p.name)}</span><button title="إزالة من السجل">×</button>`;chip.querySelector("button").onclick=()=>{row[kind]=row[kind].filter(x=>x!==id);row[absKey]=row[absKey].filter(x=>x!==id);save();renderAttendance()};box.append(chip)}
+   card.querySelector(`[data-add="${kind}"]`).onclick=()=>openPicker(row.id,kind,"present");
+   card.querySelector(`[data-abs="${kind}"]`).onclick=()=>openPicker(row.id,kind,"absent");
+  }
+  host.append(card);
+ }
+}
+function openPicker(rowId,kind,status){peopleContext={rowId,kind,status,selected:new Set(state.rows[state.activeTab].find(r=>r.id===rowId)[status==="present"?kind:"abs"+kind[0].toUpperCase()+kind.slice(1)])};$("#peopleModalTitle").textContent=(status==="present"?"تسجيل حضور ":"تسجيل غياب ")+(kind==="specialists"?"الأخصائيين":"المقيمين");$("#personSearch").value="";renderPicker();$("#peopleModal").classList.add("open")}
+function renderPicker(){const {kind,status,selected}=peopleContext,q=$("#personSearch").value.trim().toLocaleLowerCase("ar"),grid=$("#personGrid");grid.innerHTML="";const pool=state.people.filter(p=>p.type===kind&&p.active&&p.name.toLocaleLowerCase("ar").includes(q));$("#selectionCount").textContent=`تم اختيار ${selected.size} شخص`;$("#selectVisible").textContent="تحديد النتائج الظاهرة";
+ for(const p of pool){const label=document.createElement("label");label.className="person-option"+(selected.has(p.id)?" selected":"");label.innerHTML=`<input type="checkbox" ${selected.has(p.id)?"checked":""}><span>${esc(p.name)}</span>`;label.querySelector("input").onchange=e=>{e.target.checked?selected.add(p.id):selected.delete(p.id);label.classList.toggle("selected",e.target.checked);$("#selectionCount").textContent=`تم اختيار ${selected.size} شخص`};grid.append(label)}
+ if(!pool.length)grid.innerHTML='<div class="empty">لا توجد أسماء مطابقة</div>';
+}
+$("#personSearch").oninput=renderPicker;
+$("#selectVisible").onclick=()=>{const q=$("#personSearch").value.trim().toLocaleLowerCase("ar");state.people.filter(p=>p.type===peopleContext.kind&&p.active&&p.name.toLocaleLowerCase("ar").includes(q)).forEach(p=>peopleContext.selected.add(p.id));renderPicker()};
+$("#savePeopleBtn").onclick=()=>{const row=state.rows[state.activeTab].find(r=>r.id===peopleContext.rowId);if(!row)return;const key=peopleContext.status==="present"?peopleContext.kind:"abs"+peopleContext.kind[0].toUpperCase()+peopleContext.kind.slice(1),other=peopleContext.status==="present"?"abs"+peopleContext.kind[0].toUpperCase()+peopleContext.kind.slice(1):peopleContext.kind;row[key]=[...peopleContext.selected];row[other]=row[other].filter(id=>!peopleContext.selected.has(id));save();$("#peopleModal").classList.remove("open");renderAttendance();toast("تم حفظ الاختيار")};
+$("#addRowBtn").onclick=()=>{const date=today();if(rowDuplicate(state.activeTab,date,null)&&!confirm("يوجد سجل لهذا اليوم بالفعل. هل تريد إضافة سجل آخر؟"))return;state.rows[state.activeTab].push({id:uid(),date,specialists:[],interns:[],absSpecialists:[],absInterns:[]});save();renderAttendance()};
+$$(".tab").forEach(b=>b.onclick=()=>{state.activeTab=b.dataset.tab;save();renderAttendance()});
+$("#monthFilter").value=today().slice(0,7);$("#monthFilter").onchange=renderAttendance;$("#clearFilters").onclick=()=>{$("#monthFilter").value="";renderAttendance()};
+function setStatsDates(mode){const t=new Date(),to=today();let from;if(mode==="week"){t.setDate(t.getDate()-6);from=t.toISOString().slice(0,10)}else if(mode==="month"){t.setDate(1);from=t.toISOString().slice(0,10)}else from="2000-01-01";$("#statsFrom").value=from;$("#statsTo").value=to;renderStats()}
+function statsData(){const from=$("#statsFrom").value||"0000",to=$("#statsTo").value||"9999",type=$("#statsType").value,duty=$("#statsDuty").value,personId=$("#statsPerson").value;const people=state.people.filter(p=>(type==="all"||p.type===type)&&(personId==="all"||p.id===personId));const map=new Map(people.map(p=>[p.id,{p,clinic:0,day:0,night:0,seminar:0,absent:0,total:0}]));let records=0,present=0,absent=0;
+ for(const [tab,rows] of Object.entries(state.rows)){if(duty!=="all"&&duty!==tab)continue;for(const r of rows){if(r.date<from||r.date>to)continue;records++;for(const id of r[tab==="x"?"specialists":"specialists"]||[]){if(map.has(id)){map.get(id)[tab]++;map.get(id).total++;present++}}for(const id of [...(r.absSpecialists||[]),...(r.absInterns||[])])if(map.has(id)){map.get(id).absent++;absent++}}}
+ // Resident attendance is counted separately but combined by ID; all four duties use the same per-row ID arrays.
+ for(const [tab,rows] of Object.entries(state.rows)){if(duty!=="all"&&duty!==tab)continue;for(const r of rows){if(r.date<from||r.date>to)continue;for(const id of r.interns||[]){if(map.has(id)){map.get(id)[tab]++;map.get(id).total++;present++}}}}
+ return {items:[...map.values()].filter(x=>x.total||x.absent||x.p.active),records,present,absent};}
+let statsSort="most";
+function refreshStatsPeople(){const select=$("#statsPerson"),type=$("#statsType").value,current=select.value;const people=state.people.filter(p=>type==="all"||p.type===type).sort((a,b)=>a.name.localeCompare(b.name,"ar"));select.innerHTML='<option value="all">كل الأشخاص</option>'+people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.active?"":" (موقوف)"}</option>`).join("");if(people.some(p=>p.id===current))select.value=current;else select.value="all"}
+function renderStats(){const d=statsData(),sorted=[...d.items].sort((a,b)=>{if(statsSort=== "most")return b.total-a.total||a.p.name.localeCompare(b.p.name,"ar");if(statsSort=== "least")return a.total-b.total||a.p.name.localeCompare(b.p.name,"ar");return b.absent-a.absent||a.p.name.localeCompare(b.p.name,"ar")});$("#sortMost").className="btn smallbtn "+(statsSort=== "most"?"primary":"secondary");$("#sortLeast").className="btn smallbtn "+(statsSort=== "least"?"primary":"secondary");$("#sortAbsent").className="btn smallbtn "+(statsSort=== "absent"?"primary":"secondary");const body=$("#statsBody");body.innerHTML="";if(!sorted.length){body.innerHTML='<tr><td colspan="8">لا توجد بيانات</td></tr>';return}for(const x of sorted){const tr=document.createElement("tr");tr.innerHTML=`<td><button class="person-link">${esc(x.p.name)}</button></td><td>${x.p.type=== "specialists"?"أخصائي":"مقيم"}${x.p.active?"":" (موقوف)"}</td><td>${x.clinic}</td><td>${x.day}</td><td>${x.night}</td><td>${x.seminar}</td><td><b>${x.total}</b></td><td>${x.absent}</td>`;tr.querySelector("button").onclick=()=>showHistory(x.p.id);body.append(tr)}}
+["statsFrom","statsTo","statsDuty","statsPerson"].forEach(id=>$("#"+id).onchange=renderStats);$("#statsType").onchange=()=>{refreshStatsPeople();renderStats()};$("#sortMost").onclick=()=>{statsSort="most";renderStats()};$("#sortLeast").onclick=()=>{statsSort="least";renderStats()};$("#sortAbsent").onclick=()=>{statsSort="absent";renderStats()};$("#statsWeek").onclick=()=>setStatsDates("week");$("#statsMonth").onclick=()=>setStatsDates("month");$("#statsAll").onclick=()=>setStatsDates("all");$("#printStats").onclick=()=>window.print();
+function showHistory(id){const p=person(id);if(!p)return;$("#historyTitle").textContent="سجل الحضور: "+p.name;const entries=[];for(const [tab,rows] of Object.entries(state.rows))for(const r of rows){let status=null;if(r.specialists.includes(id)||r.interns.includes(id))status="حاضر";if(r.absSpecialists.includes(id)||r.absInterns.includes(id))status="غائب";if(status)entries.push({date:r.date,tab,status})}entries.sort((a,b)=>b.date.localeCompare(a.date));$("#historyList").innerHTML=entries.length?entries.map(e=>`<div class="history-item"><span><b>${esc(dateLabel(e.date))}</b><br><span class="sub">${tabNames[e.tab]}</span></span><span class="pill ${e.status==="حاضر"?"good":"bad"}">${e.status}</span></div>`).join(""):'<div class="empty">لا يوجد سجل لهذا الشخص</div>';$("#historyModal").classList.add("open")}
+function renderPeople(){const q=$("#peopleSearch").value.trim().toLocaleLowerCase("ar");$$("[data-people-type]").forEach(b=>b.classList.toggle("active",b.dataset.peopleType===peopleType));const list=$("#manageList");list.innerHTML="";const items=state.people.filter(p=>p.type===peopleType&&p.name.toLocaleLowerCase("ar").includes(q)).sort((a,b)=>a.name.localeCompare(b.name,"ar"));for(const p of items){const row=document.createElement("div");row.className="manage-row";row.innerHTML=`<span class="name">${esc(p.name)}</span>${p.active?"":'<span class="muted-tag">موقوف</span>'}<button class="edit">تعديل</button><button class="${p.active?"archive":"restore"}">${p.active?"إيقاف":"تفعيل"}</button><button class="delete-person">حذف</button>`;row.querySelector(".delete-person").onclick=()=>{if(!confirm(`حذف ${p.name} نهائيًا؟ سيتم حذف اسمه من جميع السجلات السابقة أيضًا، ولا يمكن التراجع عن ذلك.`))return;state.people=state.people.filter(x=>x.id!==p.id);for(const rows of Object.values(state.rows))for(const r of rows){for(const key of ["specialists","interns","absSpecialists","absInterns"])r[key]=(r[key]||[]).filter(id=>id!==p.id)}save();refreshStatsPeople();renderPeople();renderAttendance();renderStats();toast("تم حذف الشخص وسجلاته المرتبطة")};row.querySelector(".edit").onclick=()=>{const val=prompt("تعديل الاسم:",p.name);if(val===null)return;const name=val.trim();if(!name)return;if(state.people.some(x=>x.id!==p.id&&x.type===p.type&&x.name===name)){toast("هذا الاسم موجود بالفعل");return}p.name=name;save();renderPeople();renderAttendance();toast("تم تعديل الاسم مع الاحتفاظ بالسجل")};row.querySelector(".archive,.restore").onclick=()=>{p.active=!p.active;save();renderPeople();renderAttendance()};list.append(row)}if(!items.length)list.innerHTML='<div class="empty">لا توجد أسماء مطابقة</div>'}
+$$("[data-people-type]").forEach(b=>b.onclick=()=>{peopleType=b.dataset.peopleType;renderPeople()});$("#peopleSearch").oninput=renderPeople;$("#addPersonBtn").onclick=()=>{const input=$("#newPersonName"),name=input.value.trim();if(!name)return;if(state.people.some(p=>p.type===peopleType&&p.name===name)){toast("هذا الاسم موجود بالفعل");return}state.people.push({id:uid(),name,type:peopleType,active:true});input.value="";save();renderPeople();toast("تمت إضافة الاسم")};
+function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function backup(){const data={...state,exportedAt:new Date().toISOString(),app:"نظام حضور الأشخاص"};download("attendance-backup-"+today()+".json",new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));toast("تم تنزيل النسخة الاحتياطية")}
+const backupBtn=$("#backupBtn");if(backupBtn)backupBtn.onclick=backup;
+const downloadReminder=$("#downloadReminder");if(downloadReminder)downloadReminder.onclick=backup;
+$("#restoreBtn").onclick=()=>$("#fileImport").click();
+$("#fileImport").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!imported||!imported.rows)throw Error("ملف غير صالح");if(!confirm("سيتم استبدال البيانات الحالية بمحتوى النسخة الاحتياطية. يُفضّل تنزيل نسخة من بياناتك الحالية أولًا. هل تريد المتابعة؟"))return;state=normalizeCloudState(imported);save();renderAttendance();renderPeople();renderStats();syncToGoogle(true);toast("تمت استعادة النسخة الاحتياطية ورفعها إلى Google Sheets")}catch(err){alert("تعذر استيراد الملف. تأكد أنه ملف نسخة احتياطية صحيح.")}finally{e.target.value=""}};
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+function exportCsv(items){const rows=[["نوع العمل","التاريخ","الصفة","الاسم","الحالة"]];for(const [tab,list] of Object.entries(state.rows))for(const r of list){for(const [kind,label] of [["specialists","أخصائي"],["interns","مقيم"]]){for(const id of r[kind]||[])rows.push([tabNames[tab],r.date,label,person(id)?.name||"", "حاضر"]);const key="abs"+kind[0].toUpperCase()+kind.slice(1);for(const id of r[key]||[])rows.push([tabNames[tab],r.date,label,person(id)?.name||"","غائب"])}}const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");download("attendance-records-"+today()+".csv",new Blob([csv],{type:"text/csv;charset=utf-8"}));toast("تم تصدير ملف CSV")}
+$("#exportCsvBtn").onclick=()=>exportCsv();$("#exportStatsCsv").onclick=()=>{const d=statsData(),rows=[["الاسم","الصفة","عيادة","نوباتجية نهار","نوباتجية سهر","سيمنار الأربعاء","إجمالي الحضور","الغياب"],...d.items.map(x=>[x.p.name,x.p.type==="specialists"?"أخصائي":"مقيم",x.clinic,x.day,x.night,x.seminar,x.total,x.absent])];download("attendance-statistics-"+today()+".csv",new Blob(["\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));toast("تم تصدير الإحصائيات")};
+$("#printBtn").onclick=()=>{showView("attendanceView");window.print()};
+$$("[data-close]").forEach(b=>b.onclick=()=>$("#"+b.dataset.close).classList.remove("open"));$$(".modal-backdrop").forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$$(".modal-backdrop.open").forEach(m=>m.classList.remove("open"))});
+$("#statsFrom").value=today().slice(0,8)+"01";$("#statsTo").value=today();
+refreshStatsPeople();
+const themeBtn=$("#themeBtn");
+if(state.theme==="dark")document.body.dataset.theme="dark";
+if(themeBtn){themeBtn.onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";document.body.dataset.theme=state.theme=== "dark"?"dark":"light";save();themeBtn.textContent=state.theme=== "dark"?"☀ الوضع النهاري":"🌙 الوضع الليلي"};if(state.theme==="dark")themeBtn.textContent="☀ الوضع النهاري"}
+renderAttendance();
+setGoogleStatus("جارٍ استدعاء البيانات الكاملة من Google Sheets...");
+syncFromGoogle(false);
+function flushGoogleSync(){if(cloudReady&&state?.googleEndpoint){clearTimeout(googleSyncTimer);void syncToGoogle(false)}}
+window.addEventListener("pagehide",flushGoogleSync);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushGoogleSync()});
+let deferredPrompt = null; // For install prompt
+
+function renderInstallButton() {
+ const button = document.getElementById('installAppBtn');
+ if (!button) return;
+ button.hidden = !deferredPrompt;
+}
+
+// ── PWA Setup (Runs Safely in Background) ──────────────────────────
+// Defer setup slightly so the application UI renders first.
+setTimeout(() => {
+ try {
+  setupPWA();
+ } catch (e) {
+  console.error("PWA Setup failed, but app is running:", e);
+ }
+}, 100);
+
+window.addEventListener('beforeinstallprompt', (e) => {
+ e.preventDefault();
+ deferredPrompt = e;
+ renderInstallButton();
+});
+
+window.addEventListener('appinstalled', () => {
+ deferredPrompt = null;
+ renderInstallButton();
+ toast('تم تثبيت التطبيق');
+});
+
+function setupPWA() {
+ // Generate application icon.
+ const canvas = document.createElement('canvas');
+ canvas.width = 512;
+ canvas.height = 512;
+ const ctx = canvas.getContext('2d');
+ const grd = ctx.createLinearGradient(0, 0, 512, 512);
+ grd.addColorStop(0, '#123b72');
+ grd.addColorStop(1, '#1769d2');
+ ctx.fillStyle = grd;
+ ctx.fillRect(0, 0, 512, 512);
+ ctx.strokeStyle = "rgba(255,255,255,0.2)";
+ ctx.lineWidth = 20;
+ ctx.strokeRect(10, 10, 492, 492);
+ ctx.fillStyle = '#ffffff';
+ ctx.font = 'bold 260px sans-serif';
+ ctx.textAlign = 'center';
+ ctx.textBaseline = 'middle';
+ ctx.fillText('✓', 260, 275);
+ const iconUrl = canvas.toDataURL('image/png');
+
+ // Browser and iOS icons.
+ let faviconLink = document.querySelector("link[rel*='icon']") || document.createElement('link');
+ faviconLink.type = 'image/png';
+ faviconLink.rel = 'shortcut icon';
+ faviconLink.href = iconUrl;
+ document.head.appendChild(faviconLink);
+
+ let appleLink = document.querySelector("link[rel='apple-touch-icon']") || document.createElement('link');
+ appleLink.rel = 'apple-touch-icon';
+ appleLink.href = iconUrl;
+ document.head.appendChild(appleLink);
+
+ // Web app manifest.
+ const manifest = {
+  name: 'نظام حضور الأشخاص',
+  short_name: 'الحضور',
+  start_url: '.',
+  display: 'standalone',
+  background_color: '#f3f6fb',
+  theme_color: '#123b72',
+  orientation: 'portrait',
+  icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
+ };
+ const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+ const manifestUrl = URL.createObjectURL(manifestBlob);
+ const manifestLink = document.createElement('link');
+ manifestLink.rel = 'manifest';
+ manifestLink.href = manifestUrl;
+ document.head.appendChild(manifestLink);
+
+ // Service worker.
+ if ('serviceWorker' in navigator) {
+  const swCode = `
+   self.addEventListener('install', e => self.skipWaiting());
+   self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+   self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+  `;
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+ }
+ console.log('✅ PWA Setup Complete');
+}
+
+// Install button integration for this app's existing settings panel.
+const installAppBtn = document.getElementById('installAppBtn');
+if (installAppBtn) {
+ installAppBtn.hidden = true;
+ installAppBtn.onclick = () => {
+  if (deferredPrompt) {
+   deferredPrompt.prompt();
+   deferredPrompt.userChoice.then((choiceResult) => {
+    if (choiceResult.outcome === 'accepted') {
+     console.log('User accepted the A2HS prompt');
+    }
+    deferredPrompt = null;
+    renderInstallButton();
+   });
+  } else {
+   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+   document.getElementById('installHelp').textContent = isIOS
+    ? 'على iPhone أو iPad: افتح مشاركة Safari، ثم اختر «إضافة إلى الشاشة الرئيسية».'
+    : 'على Android: افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». يجب فتح التطبيق عبر HTTPS.';
+   toast('اتبع تعليمات التثبيت الظاهرة أسفل الزر');
+  }
+ };
+}
+</script>
+</body></html>
