@@ -113,7 +113,7 @@ body[data-theme="dark"] .notice{background:#352d1b;border-color:#62502a;color:#f
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tabNames={clinic:"عيادة",day:"نوباتجية نهار",night:"نوباتجية سهر",seminar:"سيمنار الأربعاء"};
-const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbw7vajyJP5evJAmot4FFsqNA4NnnZINhxJFhBJR5qJiUIoK8lk7Oa4KBdFXjLJon5LgpQ/exec";
+const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycby3m1UIphOU8XwVyA6ii1iACEQhwKxAX1NkEFgEZnKZXbVTTQnSMa6sFwQ9fIkKOB_YIA/exec";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const emptyRows=()=>({clinic:[],day:[],night:[],seminar:[]});
@@ -161,7 +161,7 @@ function normalizeCloudState(old){
 }
 let state=initialCloudState();
 let activeView="attendanceView",peopleType="specialists",peopleContext=null;
-let googleSyncTimer=null,cloudReady=false,cloudDirty=false,googleSaveInProgress=false,googleSavePending=false;
+let googleSyncTimer=null,cloudReady=false,cloudDirty=false,googleLoading=false,googleSaveInProgress=false,googleSavePending=false;
 function setGoogleStatus(message,kind=""){const el=document.querySelector("#googleSyncStatus");if(el){el.textContent=message;if(kind)el.dataset.kind=kind}}
 async function syncToGoogle(manual=false){
  if(googleSaveInProgress){googleSavePending=true;return false}
@@ -185,29 +185,35 @@ async function syncToGoogle(manual=false){
  }
 }
 async function syncFromGoogle(manual=false){
- if(cloudDirty){cloudReady=true;if(manual)setGoogleStatus("يوجد تعديل لم يُحفظ بعد. تم تأجيل الاستدعاء حتى اكتمال الحفظ.");void syncToGoogle(false);return false}
+ googleLoading=true;
  const endpoint=(state.googleEndpoint||googleDefaultEndpoint).trim();
  try{
-  setGoogleStatus("جارٍ استدعاء قاعدة البيانات من Google Sheets...");
+  setGoogleStatus("جارٍ استدعاء قاعدة البيانات الكاملة من Google Sheets...");
   const response=await fetch(endpoint+(/\?/.test(endpoint)?"&":"?")+"action=get",{cache:"no-store"});
   const result=await response.json();
   if(!result.ok)throw new Error(result.error||"تعذر قراءة Google Sheets");
-  if(!result.database){cloudReady=true;setGoogleStatus("لا توجد بيانات سحابية بعد. يتم إنشاء قاعدة البيانات عند أول تغيير.");await syncToGoogle(false);return true}
+  if(!result.database){cloudReady=true;setGoogleStatus("لا توجد بيانات سحابية بعد. يتم إنشاء قاعدة البيانات عند أول تعديل.");return true}
   const selectedTab=state.activeTab;
-  const remote=normalizeCloudState(result.database);remote.activeTab=Object.prototype.hasOwnProperty.call(tabNames,selectedTab)?selectedTab:"clinic";
-  state=remote;cloudReady=true;
-  if(state.theme=== "dark")document.body.dataset.theme="dark";else document.body.dataset.theme="light";
-  renderAttendance();renderPeople();refreshStatsPeople();renderStats();
+  const remote=normalizeCloudState(result.database);
+  remote.activeTab=Object.prototype.hasOwnProperty.call(tabNames,selectedTab)?selectedTab:"clinic";
+  if(!cloudDirty)state=remote;
+  cloudReady=true;
+  if(!cloudDirty){
+   if(state.theme=== "dark")document.body.dataset.theme="dark";else document.body.dataset.theme="light";
+   renderAttendance();renderPeople();refreshStatsPeople();renderStats();
+  }
   setGoogleStatus("تم استدعاء قاعدة البيانات الكاملة من Google Sheets: "+new Date(state.updatedAt||Date.now()).toLocaleString("ar-EG"));
-  if(manual)toast("تم استدعاء البيانات من Google Sheets");return true;
+  if(manual)toast("تم استدعاء البيانات من Google Sheets");
+  return true;
  }catch(error){cloudReady=true;setGoogleStatus("تعذر الاستدعاء من Google: "+error.message);if(manual)toast("تعذر الاستدعاء من Google");return false}
+ finally{googleLoading=false;if(cloudDirty)googleSyncTimer=setTimeout(()=>syncToGoogle(false),250)}
 }
 function save(){
  state.updatedAt=new Date().toISOString();cloudDirty=true;
  const status=document.querySelector("#storageStatus");
  if(status)status.textContent="تحديث معلق إلى Google Sheets — لا توجد نسخة تخزين محلية.";
  clearTimeout(googleSyncTimer);
- if(cloudReady)googleSyncTimer=setTimeout(()=>syncToGoogle(false),250);
+ if(cloudReady&&!googleLoading)googleSyncTimer=setTimeout(()=>syncToGoogle(false),250);
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function person(id){return state.people.find(p=>p.id===id)}
