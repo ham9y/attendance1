@@ -113,7 +113,7 @@ body[data-theme="dark"] .notice{background:#352d1b;border-color:#62502a;color:#f
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tabNames={clinic:"عيادة",day:"نوباتجية نهار",night:"نوباتجية سهر",seminar:"سيمنار الأربعاء"};
-const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbwZv-K0u5m3fD3EsLe5MVfH4shqmaKTo-4LX9s1-SJIRtAfuVOyAT3jlId9zlURKU152A/exec";
+const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbyWeiWNVBBDtpgPf8bTw1S7e55D5P-8fb-9alvc68nFqcLeDLsgRqtnEigwWyBUsXfuYQ/exec";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const emptyRows=()=>({clinic:[],day:[],night:[],seminar:[]});
