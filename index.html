@@ -25,6 +25,29 @@
 .modal-backdrop{display:none;position:fixed;inset:0;background:#10233e77;z-index:80;align-items:flex-end;justify-content:center;padding:0}.modal-backdrop.open{display:flex}.modal{width:min(650px,100%);max-height:90dvh;background:white;border-radius:19px 19px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 45px #10233e22;padding-bottom:env(safe-area-inset-bottom)}.modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);min-height:60px}.modal-header h3{font-size:16px;margin:0}.modal-header-actions{display:flex;align-items:center;gap:7px}.modal-body{padding:14px 15px;overflow:auto}.modal-footer{padding:10px 15px;border-top:1px solid var(--line);display:flex;gap:8px}.modal-footer .btn{flex:1}.close{border:0;border-radius:9px;background:#f0f3f7;width:36px;height:36px;font-size:20px;color:#52647e}.person-search{width:100%;height:43px;border:1px solid var(--line);border-radius:10px;padding:0 11px;margin-bottom:10px}.selection-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:var(--muted);font-size:12px}.selection-tools button{border:0;background:var(--blue2);color:var(--blue);padding:7px 9px;border-radius:8px;font-size:11px;font-weight:700}.person-grid{display:grid;gap:6px}.person-option{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;min-height:44px}.person-option.selected{border-color:#85afea;background:#f1f7ff}.person-option input{width:18px;height:18px;accent-color:var(--blue)}.settings-tabs{display:flex;gap:6px;margin-bottom:13px}.settings-tabs button{flex:1;border:1px solid var(--line);border-radius:9px;background:white;min-height:39px}.settings-tabs button.active{background:var(--blue2);border-color:#a9c9f5;color:var(--blue);font-weight:800}.manage-add{display:flex;gap:7px;margin-bottom:12px}.manage-add input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;padding:0 10px}.manage-list{display:grid;gap:7px}.manage-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px}.manage-row .name{flex:1;line-height:1.5}.manage-row .muted-tag{font-size:10px;color:var(--muted);background:#f2f4f7;border-radius:6px;padding:4px 6px}.manage-row button{border:1px solid var(--line);background:white;border-radius:8px;min-height:32px;padding:0 9px;font-size:12px}.manage-row button.archive{color:var(--amber)}.manage-row button.restore{color:var(--green)}.manage-row button.delete-person{color:var(--red);border-color:#f0caca}
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;text-align:right}.tool-card strong{display:block;margin-bottom:5px}.tool-card small{color:var(--muted);line-height:1.5}.notice{background:#fff8e8;border:1px solid #f3dfb4;border-radius:11px;padding:11px;color:#80540c;font-size:12px;line-height:1.7;margin-top:12px}.history-list{display:grid;gap:7px}.history-item{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:12px}.pill{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}.pill.good{background:var(--greenbg);color:var(--green)}.pill.bad{background:var(--redbg);color:var(--red)}
 #fileImport{display:none}.app-footer{position:fixed;z-index:40;bottom:env(safe-area-inset-bottom,8px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);text-align:center;color:var(--muted);font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;padding:4px 9px;background:var(--bg);border-radius:9px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172b4d;color:white;padding:11px 16px;border-radius:10px;z-index:150;transition:.2s;box-shadow:var(--shadow);max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* شاشة انتظار تحميل بيانات Google Sheets */
+#dataLoadingOverlay{
+ position:fixed;inset:0;z-index:200;background:rgba(12,29,53,.48);
+ display:flex;align-items:center;justify-content:center;padding:22px;
+}
+#dataLoadingOverlay.hidden{display:none}
+.data-loading-box{
+ width:min(520px,100%);min-height:190px;background:var(--white);
+ color:var(--ink);border:2px solid var(--blue);border-radius:20px;
+ box-shadow:0 18px 55px rgba(10,35,70,.25);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:16px;padding:28px;text-align:center;
+}
+.data-loading-text{font-size:clamp(20px,5vw,27px);font-weight:800;color:var(--navy)}
+.data-loading-spinner{
+ width:38px;height:38px;border:4px solid #dce8f8;border-top-color:var(--blue);
+ border-radius:50%;animation:dataLoadingSpin .8s linear infinite;
+}
+@keyframes dataLoadingSpin{to{transform:rotate(360deg)}}
+body[data-theme="dark"] .data-loading-box{background:#152338;color:var(--ink)}
+body[data-theme="dark"] .data-loading-text{color:#a9ccff}
+
 @media(max-width:700px){.app-header{padding:10px 12px}.brand h1{font-size:16px}.brand-mark{width:36px;height:36px}.nav{margin-top:10px;gap:5px}.nav button{font-size:11px;min-height:39px;padding:0 4px}.container{padding:13px 11px 35px}.page-head h2{font-size:18px}.page-head .btn{padding:9px 10px;font-size:12px}.tabs{grid-template-columns:repeat(2,1fr);gap:6px}.tab{font-size:12px;min-height:42px}.filters{grid-template-columns:1fr auto}.filters .btn{grid-column:auto}.record{padding:11px;border-radius:13px}.record-grid{gap:9px}.date-wrap input{max-width:145px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:7px}.metric{padding:11px}.metric strong{font-size:23px}.stats-controls{grid-template-columns:1fr 1fr}.tools-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:95px 1fr 25px}.modal{max-height:92dvh}.manage-row{gap:5px}.manage-row button{padding:0 7px}}
 @media(max-width:370px){.nav button{font-size:10px}.record-grid{grid-template-columns:1fr 1fr}.record-grid>div+div{padding-right:8px}.page-head{align-items:flex-start}.date-wrap{align-items:flex-start;flex-direction:column;gap:4px}.record-top{align-items:flex-start}}
 @media print{body{background:white}.app-header,.nav,.no-print,.record-actions,.addline,.iconbtn{display:none!important}.container{max-width:none;padding:0}.view{display:none!important}.view.active{display:block!important}.record{break-inside:avoid;box-shadow:none;margin-bottom:8px}.record-grid{grid-template-columns:1fr 1fr}.chip{border:1px solid #ddd}.panel,.metric{box-shadow:none;break-inside:avoid}}
@@ -42,6 +65,12 @@ body[data-theme="dark"] .notice{background:#352d1b;border-color:#62502a;color:#f
 </style>
 </head>
 <body>
+<div id="dataLoadingOverlay" role="status" aria-live="polite">
+ <div class="data-loading-box">
+  <div class="data-loading-spinner" aria-hidden="true"></div>
+  <div class="data-loading-text">جار تحميل البيانات</div>
+ </div>
+</div>
 <header class="app-header">
  <div class="brand"><div class="brand-mark">✓</div><div><h1>نظام حضور الأشخاص</h1><small>إدارة ومتابعة حضور القسم، بواسطة د. حمدي</small></div></div>
  <nav class="nav no-print">
@@ -113,7 +142,7 @@ body[data-theme="dark"] .notice{background:#352d1b;border-color:#62502a;color:#f
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tabNames={clinic:"عيادة",day:"نوباتجية نهار",night:"نوباتجية سهر",seminar:"سيمنار الأربعاء"};
-const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbzb9xm21wLig_A3FtxJFjQhlqHCUwln3NHUTPmtruJnarWP9r8snlpbDBVjUx6ovwQPpg/exec";
+const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbyNDKA-DPnSiZqGH2qJT0P1fJCyWKZ1Y125LZxCth9AUwiz7KR3qiBVedvdNmtmUO_aBw/exec";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const emptyRows=()=>({clinic:[],day:[],night:[],seminar:[]});
@@ -164,25 +193,57 @@ let activeView="attendanceView",peopleType="specialists",peopleContext=null;
 let googleSyncTimer=null,cloudReady=false,cloudDirty=false,googleLoading=false,googleDataLoaded=false,googleSaveInProgress=false,googleSavePending=false;
 function setGoogleStatus(message,kind=""){const el=document.querySelector("#googleSyncStatus");if(el){el.textContent=message;if(kind)el.dataset.kind=kind}}
 async function syncToGoogle(manual=false){
- if(!googleDataLoaded){googleSavePending=true;return false}
+ // Never write before a successful cloud read. A failed/unfinished read must
+ // not turn the initial empty in-memory state into the cloud database.
+ if(!googleDataLoaded || !cloudReady || googleLoading)return false;
+ // Autosave only when an actual local change has marked the state dirty.
+ if(!cloudDirty && !manual)return false;
  if(googleSaveInProgress){googleSavePending=true;return false}
+
+ const snapshot=normalizeCloudState(JSON.parse(JSON.stringify(state)));
+ const rowsValid=snapshot.rows && Object.keys(tabNames).every(key=>Array.isArray(snapshot.rows[key]));
+ if(!Array.isArray(snapshot.people) || !rowsValid){
+  setGoogleStatus("تم إيقاف الحفظ: بنية البيانات المحلية غير مكتملة.");
+  return false;
+ }
+ const hasData=snapshot.people.length>0 || Object.keys(tabNames).some(key=>snapshot.rows[key].length>0);
+ // An empty snapshot is never uploaded automatically. This protects existing
+ // Google Sheets data from accidental replacement by an uninitialized state.
+ if(!hasData){
+  setGoogleStatus("تم إيقاف الحفظ الوقائي: قاعدة البيانات المحلية فارغة. لم يتم تغيير بيانات Google Sheets.");
+  return false;
+ }
+
  googleSaveInProgress=true;
  const endpoint=(state.googleEndpoint||googleDefaultEndpoint).trim();
- if(!endpoint){googleSaveInProgress=false;setGoogleStatus("لم يتم ربط المزامنة بعد — أضف رابط سكربت Google أولًا.");return false}
+ if(!endpoint){
+  googleSaveInProgress=false;
+  setGoogleStatus("لم يتم ربط المزامنة بعد — أضف رابط سكربت Google أولًا.");
+  return false;
+ }
  try{
   setGoogleStatus("جارٍ حفظ قاعدة البيانات كاملة في Google Sheets...");
-  const snapshot=normalizeCloudState(JSON.parse(JSON.stringify(state)));
-  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save",database:snapshot}),keepalive:true});
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save",database:snapshot})});
+  if(!response.ok)throw new Error("استجابة الخادم غير ناجحة ("+response.status+")");
   const result=await response.json();
-  if(!result.ok)throw new Error(result.error||"فشل الحفظ");
+  if(!result || result.ok!==true)throw new Error(result?.error||"فشل الحفظ");
   cloudDirty=false;
   setGoogleStatus("تم الحفظ والمزامنة في Google Sheets: "+new Date().toLocaleString("ar-EG"));
   if(manual)toast("تم حفظ كل البيانات في Google Sheets");
   return true;
- }catch(error){cloudDirty=true;setGoogleStatus("تعذر الحفظ في Google: "+error.message);if(manual)toast("تعذر الحفظ في Google");return false}
- finally{
+ }catch(error){
+  cloudDirty=true;
+  setGoogleStatus("تعذر الحفظ في Google: "+error.message);
+  if(manual)toast("تعذر الحفظ في Google");
+  return false;
+ }finally{
   googleSaveInProgress=false;
-  if(googleSavePending){googleSavePending=false;void syncToGoogle(false)}
+  if(googleSavePending && cloudDirty && googleDataLoaded && cloudReady){
+   googleSavePending=false;
+   void syncToGoogle(false);
+  }else{
+   googleSavePending=false;
+  }
  }
 }
 async function syncFromGoogle(manual=false){
@@ -191,20 +252,60 @@ async function syncFromGoogle(manual=false){
  try{
   setGoogleStatus("جارٍ استدعاء قاعدة البيانات الكاملة من Google Sheets...");
   const response=await fetch(endpoint+(/\?/.test(endpoint)?"&":"?")+"action=get",{cache:"no-store"});
+  if(!response.ok)throw new Error("استجابة الخادم غير ناجحة ("+response.status+")");
   const result=await response.json();
-  if(!result.ok)throw new Error(result.error||"تعذر قراءة Google Sheets");
-  if(!result.database){cloudReady=true;googleDataLoaded=true;setGoogleStatus("لا توجد بيانات سحابية بعد. يتم إنشاء قاعدة البيانات عند أول تعديل.");return true}
+  if(!result || result.ok!==true)throw new Error(result?.error||"تعذر قراءة Google Sheets");
+
+  // A missing database response is not a valid successful read.
+  // Keep the save gate closed rather than allowing an empty local state to upload.
+  if(!result.database){
+   throw new Error("لم تُرجع Google Sheets قاعدة بيانات صالحة؛ تم إيقاف الحفظ لحماية البيانات.");
+  }
+
+  const db=result.database;
+  if(typeof db!=="object" || !Array.isArray(db.people) || !db.rows ||
+     !Object.keys(tabNames).every(key=>Array.isArray(db.rows[key]))){
+   throw new Error("البيانات المسترجعة غير مكتملة؛ تم الاحتفاظ بالبيانات الحالية وإيقاف المزامنة للحماية.");
+  }
+
   const selectedTab=state.activeTab;
-  const remote=normalizeCloudState(result.database);
+  const remote=normalizeCloudState(db);
+  // Reject suspicious normalization that would silently discard all
+  // records/personnel from a non-empty source payload.
+  const sourceHasData=db.people.length>0 || Object.keys(tabNames).some(key=>db.rows[key].length>0);
+  const normalizedHasData=remote.people.length>0 || Object.keys(tabNames).some(key=>remote.rows[key].length>0);
+  if(sourceHasData && !normalizedHasData){
+   throw new Error("تعذر التحقق من محتوى قاعدة البيانات؛ لم يتم استبدال البيانات الحالية.");
+  }
+
   remote.activeTab=Object.prototype.hasOwnProperty.call(tabNames,selectedTab)?selectedTab:"clinic";
   if(!cloudDirty)state=remote;
+
+  renderAttendance();
+  refreshStatsPeople();
+  renderPeople();
+  renderStats();
+
   cloudReady=true;
   googleDataLoaded=true;
   setGoogleStatus("تم استدعاء قاعدة البيانات الكاملة من Google Sheets: "+new Date(state.updatedAt||Date.now()).toLocaleString("ar-EG"));
   if(manual)toast("تم استدعاء البيانات من Google Sheets");
   return true;
- }catch(error){cloudReady=true;setGoogleStatus("تعذر الاستدعاء من Google: "+error.message);if(manual)toast("تعذر الاستدعاء من Google");return false}
- finally{googleLoading=false;if(cloudDirty)googleSyncTimer=setTimeout(()=>syncToGoogle(false),250)}
+ }catch(error){
+  // Keep the cloud-read gate closed. No autosave is allowed after a failed read.
+  cloudReady=false;
+  googleDataLoaded=false;
+  setGoogleStatus("تعذر الاستدعاء من Google: "+error.message);
+  if(manual)toast("تعذر الاستدعاء من Google");
+  return false;
+ }finally{
+  googleLoading=false;
+  const loadingOverlay=document.getElementById("dataLoadingOverlay");
+  if(loadingOverlay)loadingOverlay.classList.add("hidden");
+  if(cloudDirty && cloudReady && googleDataLoaded){
+   googleSyncTimer=setTimeout(()=>syncToGoogle(false),250);
+  }
+ }
 }
 function save(){
  state.updatedAt=new Date().toISOString();cloudDirty=true;
@@ -230,7 +331,7 @@ function renderAttendance(){
  $$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.activeTab));
  $("#sectionTitle").textContent=tabNames[state.activeTab];
  const month=$("#monthFilter").value;
- let rows=[...state.rows[state.activeTab]].sort((a,b)=>b.date.localeCompare(a.date));
+ let rows=[...state.rows[state.activeTab]];
  rows=rows.filter(r=>!month||r.date.startsWith(month));
  $("#recordCount").textContent=`${rows.length} سجل`;
  const host=$("#attendanceCards");host.innerHTML="";
@@ -259,7 +360,7 @@ function renderPicker(){const {kind,status,selected}=peopleContext,q=$("#personS
 $("#personSearch").oninput=renderPicker;
 $("#selectVisible").onclick=()=>{const q=$("#personSearch").value.trim().toLocaleLowerCase("ar");state.people.filter(p=>p.type===peopleContext.kind&&p.active&&p.name.toLocaleLowerCase("ar").includes(q)).forEach(p=>peopleContext.selected.add(p.id));renderPicker()};
 $("#savePeopleBtn").onclick=()=>{const row=state.rows[state.activeTab].find(r=>r.id===peopleContext.rowId);if(!row)return;const key=peopleContext.status==="present"?peopleContext.kind:"abs"+peopleContext.kind[0].toUpperCase()+peopleContext.kind.slice(1),other=peopleContext.status==="present"?"abs"+peopleContext.kind[0].toUpperCase()+peopleContext.kind.slice(1):peopleContext.kind;row[key]=[...peopleContext.selected];row[other]=row[other].filter(id=>!peopleContext.selected.has(id));save();$("#peopleModal").classList.remove("open");renderAttendance();toast("تم حفظ الاختيار")};
-$("#addRowBtn").onclick=()=>{const date=today();if(rowDuplicate(state.activeTab,date,null)&&!confirm("يوجد سجل لهذا اليوم بالفعل. هل تريد إضافة سجل آخر؟"))return;state.rows[state.activeTab].push({id:uid(),date,specialists:[],interns:[],absSpecialists:[],absInterns:[]});save();renderAttendance()};
+$("#addRowBtn").onclick=()=>{const date=today();if(rowDuplicate(state.activeTab,date,null)&&!confirm("يوجد سجل لهذا اليوم بالفعل. هل تريد إضافة سجل آخر؟"))return;state.rows[state.activeTab].unshift({id:uid(),date,specialists:[],interns:[],absSpecialists:[],absInterns:[]});save();renderAttendance()};
 $$(".tab").forEach(b=>b.onclick=()=>{state.activeTab=b.dataset.tab;save();renderAttendance()});
 $("#monthFilter").value=today().slice(0,7);$("#monthFilter").onchange=renderAttendance;$("#clearFilters").onclick=()=>{$("#monthFilter").value="";renderAttendance()};
 function setStatsDates(mode){const t=new Date(),to=today();let from;if(mode==="week"){t.setDate(t.getDate()-6);from=t.toISOString().slice(0,10)}else if(mode==="month"){t.setDate(1);from=t.toISOString().slice(0,10)}else from="2000-01-01";$("#statsFrom").value=from;$("#statsTo").value=to;renderStats()}
@@ -295,9 +396,8 @@ if(themeBtn){themeBtn.onclick=()=>{state.theme=state.theme==="dark"?"light":"dar
 renderAttendance();
 setGoogleStatus("جارٍ استدعاء البيانات الكاملة من Google Sheets...");
 syncFromGoogle(false);
-function flushGoogleSync(){if(cloudReady&&state?.googleEndpoint){clearTimeout(googleSyncTimer);void syncToGoogle(false)}}
-window.addEventListener("pagehide",flushGoogleSync);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushGoogleSync()});
+// لا نحفظ عند إخفاء الصفحة أو إغلاقها؛ الحفظ يتم بعد التعديل الفعلي
+// عبر مؤقت المزامنة، لتجنب رفع حالة قديمة أو فارغة أثناء إعادة التحميل.
 let deferredPrompt = null; // For install prompt
 
 function renderInstallButton() {
