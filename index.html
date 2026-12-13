@@ -242,8 +242,8 @@ async function syncToGoogle(manual=false){
   const result=await response.json();
   if(!result || result.ok!==true)throw new Error(result?.error||"فشل الحفظ");
   cloudDirty=false;
-  setGoogleStatus("تم الحفظ والمزامنة في Google Sheets: "+new Date().toLocaleString("ar-EG"));
-  toast("تمت المزامنة بنجاح مع Google Sheets.","success");
+  setGoogleStatus("تم الحفظ والمزامنة : "+new Date().toLocaleString("ar-EG"));
+  toast("تمت المزامنة بنجاح.","success");
   return true;
  }catch(error){
   cloudDirty=true;
@@ -323,7 +323,7 @@ async function syncFromGoogle(manual=false){
 }
 function save(){
  state.updatedAt=new Date().toISOString();cloudDirty=true;
- toast("تم تعديل البيانات — جارٍ انتظار المزامنة مع Google Sheets.","pending");
+ toast("تم تعديل البيانات — جارٍ انتظار المزامنة...","pending");
  clearTimeout(googleSyncTimer);
  if(cloudReady&&!googleLoading)googleSyncTimer=setTimeout(()=>syncToGoogle(false),250);
 }
