@@ -113,7 +113,7 @@ body[data-theme="dark"] .notice{background:#352d1b;border-color:#62502a;color:#f
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tabNames={clinic:"عيادة",day:"نوباتجية نهار",night:"نوباتجية سهر",seminar:"سيمنار الأربعاء"};
-const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbyWeiWNVBBDtpgPf8bTw1S7e55D5P-8fb-9alvc68nFqcLeDLsgRqtnEigwWyBUsXfuYQ/exec";
+const googleDefaultEndpoint="https://script.google.com/macros/s/AKfycbzb9xm21wLig_A3FtxJFjQhlqHCUwln3NHUTPmtruJnarWP9r8snlpbDBVjUx6ovwQPpg/exec";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const emptyRows=()=>({clinic:[],day:[],night:[],seminar:[]});
@@ -161,9 +161,10 @@ function normalizeCloudState(old){
 }
 let state=initialCloudState();
 let activeView="attendanceView",peopleType="specialists",peopleContext=null;
-let googleSyncTimer=null,cloudReady=false,cloudDirty=false,googleLoading=false,googleSaveInProgress=false,googleSavePending=false;
+let googleSyncTimer=null,cloudReady=false,cloudDirty=false,googleLoading=false,googleDataLoaded=false,googleSaveInProgress=false,googleSavePending=false;
 function setGoogleStatus(message,kind=""){const el=document.querySelector("#googleSyncStatus");if(el){el.textContent=message;if(kind)el.dataset.kind=kind}}
 async function syncToGoogle(manual=false){
+ if(!googleDataLoaded){googleSavePending=true;return false}
  if(googleSaveInProgress){googleSavePending=true;return false}
  googleSaveInProgress=true;
  const endpoint=(state.googleEndpoint||googleDefaultEndpoint).trim();
@@ -192,16 +193,13 @@ async function syncFromGoogle(manual=false){
   const response=await fetch(endpoint+(/\?/.test(endpoint)?"&":"?")+"action=get",{cache:"no-store"});
   const result=await response.json();
   if(!result.ok)throw new Error(result.error||"تعذر قراءة Google Sheets");
-  if(!result.database){cloudReady=true;setGoogleStatus("لا توجد بيانات سحابية بعد. يتم إنشاء قاعدة البيانات عند أول تعديل.");return true}
+  if(!result.database){cloudReady=true;googleDataLoaded=true;setGoogleStatus("لا توجد بيانات سحابية بعد. يتم إنشاء قاعدة البيانات عند أول تعديل.");return true}
   const selectedTab=state.activeTab;
   const remote=normalizeCloudState(result.database);
   remote.activeTab=Object.prototype.hasOwnProperty.call(tabNames,selectedTab)?selectedTab:"clinic";
   if(!cloudDirty)state=remote;
   cloudReady=true;
-  if(!cloudDirty){
-   if(state.theme=== "dark")document.body.dataset.theme="dark";else document.body.dataset.theme="light";
-   renderAttendance();renderPeople();refreshStatsPeople();renderStats();
-  }
+  googleDataLoaded=true;
   setGoogleStatus("تم استدعاء قاعدة البيانات الكاملة من Google Sheets: "+new Date(state.updatedAt||Date.now()).toLocaleString("ar-EG"));
   if(manual)toast("تم استدعاء البيانات من Google Sheets");
   return true;
